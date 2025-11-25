@@ -1,0 +1,22 @@
+:root{
+  --blue: #04024a;
+  --strip-bg:#f0f3f7;
+  --cta-blue:#1158ff;
+  --whats:#1ebe5d;
+  --white:#fff;
+  --ink:#0b1148;
+  --maxw:1280px;
+
+  /* Headline */
+  --headline-bg: #0e0f12;
+  --headline-text: #ffffff;
+  --muted: #9aa3b2;
+
+  /* Extras novas */
+  --surface:#ffffff;
+  --surface-2:#f6f8fb;
+  --ink-2:#0b0f14;
+  --accent:#1158ff;
+  --ok:#1ebe5d;
+  --shadow: 0 20px 40px rgba(0,0,0,.08);
+}

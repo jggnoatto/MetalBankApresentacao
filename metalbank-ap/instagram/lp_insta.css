@@ -1,0 +1,663 @@
+:root {
+    --border-color: #dbdbdb;
+    --background-color: #fafafa;
+    --text-color: #262626;
+    --text-color-secondary: #8e8e8e;
+    --link-color: #0095f6;
+    --story-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+}
+
+body.story-active {
+    overflow: hidden;
+}
+
+.main-header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: white;
+    border-bottom: 1px solid var(--border-color);
+    height: 60px;
+    z-index: 100;
+}
+
+.header-container {
+    max-width: 975px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.logo-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* object-fit é bom para imagens */
+.logo-title {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+}
+
+.header-search input {
+    background-color: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 9px 16px;
+    width: 268px;
+    text-align: center;
+}
+
+.header-nav {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+.nav-icon {
+    cursor: pointer;
+}
+
+.nav-profile-pic,
+.story-avatar-inner,
+.post-header-avatar,
+.sidebar-profile-pic,
+.suggestion-pic,
+.story-user-info .avatar {
+    border-radius: 50%;
+    background-color: #dbdbdb;
+    overflow: hidden;
+}
+
+.nav-profile-pic img,
+.story-avatar-inner img,
+.post-header-avatar img,
+.sidebar-profile-pic img,
+.suggestion-pic img,
+.story-user-info .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nav-profile-pic {
+    width: 24px;
+    height: 24px;
+}
+
+.main-container {
+    padding-top: 84px;
+    max-width: 975px;
+    margin: 0 auto;
+    padding-left: 20px;
+    padding-right: 20px;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 30px;
+}
+
+.feed-column {
+    max-width: 630px;
+}
+
+.stories-container {
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px 0;
+    margin-bottom: 24px;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.stories-container::-webkit-scrollbar {
+    display: none;
+}
+
+.story {
+    text-align: center;
+    margin: 0 10px;
+    cursor: pointer;
+}
+
+.story-avatar {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    padding: 3px;
+    background: var(--story-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+}
+
+.story-avatar-inner {
+    width: 58px;
+    height: 58px;
+    border: 2px solid white;
+}
+
+.story-username {
+    font-size: 12px;
+    max-width: 70px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.post-card {
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 24px;
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+}
+
+.post-header-avatar {
+    width: 32px;
+    height: 32px;
+    margin-right: 12px;
+}
+
+.post-header-username {
+    font-weight: 600;
+}
+
+.post-header-options {
+    margin-left: auto;
+    cursor: pointer;
+}
+
+.post-image-carousel {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    background-color: #efefef;
+}
+
+.carousel-wrapper {
+    display: flex;
+    height: 100%;
+    transition: transform 0.4s ease-in-out;
+}
+
+.carousel-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.8);
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s, visibility 0.2s;
+}
+
+.carousel-btn.prev {
+    left: 10px;
+}
+
+.carousel-btn.next {
+    right: 10px;
+}
+
+.carousel-btn.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.carousel-pagination {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+}
+
+.pagination-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: rgba(200, 200, 200, 0.8);
+}
+
+.pagination-dot.active {
+    background-color: var(--link-color);
+}
+
+.post-actions {
+    display: flex;
+    padding: 8px 16px 6px 16px;
+    gap: 16px;
+}
+
+.post-actions .save-icon {
+    margin-left: auto;
+}
+
+.post-info {
+    padding: 0 16px;
+}
+
+.post-likes {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.post-caption {
+    margin-bottom: 8px;
+}
+
+.post-caption .username {
+    font-weight: 600;
+    margin-right: 5px;
+}
+
+.view-comments {
+    color: var(--text-color-secondary);
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+.post-time {
+    color: var(--text-color-secondary);
+    font-size: 10px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.post-comment-box {
+    border-top: 1px solid var(--border-color);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+}
+
+.post-comment-box input {
+    border: none;
+    outline: none;
+    flex-grow: 1;
+    font-size: 14px;
+}
+
+.post-comment-box button {
+    border: none;
+    background: none;
+    color: var(--link-color);
+    font-weight: 600;
+    cursor: pointer;
+    opacity: 0.5;
+}
+
+.sidebar-column {
+    position: fixed;
+    width: 320px;
+    margin-left: 660px;
+}
+
+.sidebar-profile {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.sidebar-profile-pic {
+    width: 56px;
+    height: 56px;
+    margin-right: 12px;
+}
+
+.sidebar-profile-info .username {
+    font-weight: 600;
+}
+
+.sidebar-profile-info .display-name {
+    color: var(--text-color-secondary);
+}
+
+.sidebar-profile .switch-link {
+    margin-left: auto;
+    color: var(--link-color);
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.suggestions-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.suggestions-header .title {
+    color: var(--text-color-secondary);
+    font-weight: 600;
+}
+
+.suggestions-header .see-all {
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.suggestion-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.suggestion-pic {
+    width: 32px;
+    height: 32px;
+    margin-right: 12px;
+}
+
+.suggestion-info .username {
+    font-weight: 600;
+}
+
+.suggestion-info .reason {
+    color: var(--text-color-secondary);
+    font-size: 12px;
+}
+
+.suggestion-item .follow-link {
+    margin-left: auto;
+    color: var(--link-color);
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.sidebar-footer {
+    margin-top: 30px;
+    font-size: 12px;
+    color: #c7c7c7;
+}
+
+.sidebar-footer nav a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.sidebar-footer .copyright {
+    margin-top: 18px;
+}
+
+.story-viewer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 200;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.story-viewer.active {
+    display: flex;
+}
+
+.story-content {
+    position: relative;
+    width: 90%;
+    max-width: 400px;
+    height: 90%;
+    max-height: 700px;
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    overflow: hidden;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.story-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent);
+    z-index: 10;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 2px;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: white;
+    width: 0%;
+}
+
+.story-viewer.active .progress-bar {
+    animation: fillProgress 5s linear forwards;
+}
+
+.story-user-info {
+    display: flex;
+    align-items: center;
+}
+
+.story-user-info .avatar {
+    width: 32px;
+    height: 32px;
+    margin-right: 10px;
+}
+
+.story-user-info .username {
+    font-weight: 600;
+}
+
+.story-image {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.close-story {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 24px;
+    color: white;
+    cursor: pointer;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+    z-index: 10;
+}
+
+@keyframes fillProgress {
+    from {
+        width: 0%;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+@media (max-width: 1000px) {
+    .main-container {
+        grid-template-columns: 1fr;
+        justify-content: center;
+    }
+
+    .feed-column {
+        margin: 0 auto;
+    }
+
+    .sidebar-column {
+        display: none;
+    }
+
+    .header-search {
+        display: none;
+    }
+}
+
+@media (max-width: 650px) {
+    .main-container {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .post-card,
+    .stories-container {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+}
+/* Container da barra de progresso agora é um flex container */
+.progress-bar-container {
+    display: flex;
+    gap: 3px;
+}
+
+/* Estilo para cada segmento da barra de progresso */
+.progress-segment {
+    flex-grow: 1; /* Ocupa espaço igual */
+    height: 2px;
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 2px;
+}
+
+.progress-segment > .progress-filler {
+    width: 0;
+    height: 100%;
+    background-color: white;
+    border-radius: 2px;
+}
+
+/* Anima o preenchimento apenas no segmento ativo */
+.progress-segment.active > .progress-filler {
+    width: 100%;
+    transition: width 5s linear; /* Animação de 5 segundos */
+}
+
+/* Segmentos já vistos ficam 100% preenchidos, sem animação */
+.progress-segment.viewed > .progress-filler {
+    width: 100%;
+    transition: none;
+}
+
+.story-nav {
+    display: none; /* Esconde as áreas de clique por padrão */
+    align-items: center; /* Centraliza o botão verticalmente */
+    height: 100%;
+    width: 30%;
+    position: absolute;
+    top: 0;
+    z-index: 210;
+    width: auto; /* Não define largura aqui, ela será controlada pelo botão */
+}
+.story-nav.prev {
+    left: 8px; /* Distância da borda esquerda */
+}
+.story-nav.next {
+    right: 8px; /* Distância da borda direita */
+}
+
+/* O JavaScript vai controlar a exibição desses .story-nav (display: flex) */
+
+.story-nav-button {
+    width: 24px;   /* Tamanho menor para o botão */
+    height: 24px;  /* Tamanho menor para o botão */
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.6); /* Mais transparente (0.6) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Ajuste o tamanho dos ícones SVG dentro do botão, se necessário */
+.story-nav-button svg {
+    width: 16px; /* Ajusta o tamanho da seta SVG */
+    height: 16px; /* Ajusta o tamanho da seta SVG */
+}
+
+/* Estilos para o botão de ação nos stories */
+.story-action-button {
+    position: absolute; /* Posicionamento absoluto dentro do .story-content */
+    bottom: 80px; /* Ajuste conforme necessário para centralizar na caixa */
+    left: 50%;
+    transform: translateX(-50%); /* Centraliza horizontalmente */
+    width: calc(100% - 40px); /* Largura da imagem, menos margens laterais */
+    max-width: 300px; /* Limite a largura para não ficar muito grande em telas largas */
+    height: 50px; /* Altura do botão, ajuste se for diferente na imagem */
+    display: none; /* Oculto por padrão */
+    justify-content: center;
+    align-items: center;
+    
+    background: transparent; /* Fundo transparente para que a imagem apareça */
+    border: none; /* Sem borda */
+    cursor: pointer;
+    font-size: 1em; /* Ajuste o tamanho da fonte se necessário */
+    color: transparent; /* Deixa o texto transparente, já que a imagem já tem o texto */
+    text-decoration: none; /* Remove sublinhado de link */
+    z-index: 10; /* Garante que o botão esteja acima da imagem */
+    /* Adicione um background para depuração se precisar ver o botão */
+    /* background-color: rgba(255, 0, 0, 0.3); */ 
+    border-radius: 8px; /* Borda arredondada se a caixa na imagem tiver */
+}

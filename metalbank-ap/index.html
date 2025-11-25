@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title> </title>
+
+  <!-- Fonte -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS (ordem importa) -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <!-- APPBAR -->
+  <header class="appbar" aria-label="Barra de navegação">
+    <div class="appbar__top">
+      <div class="container appbar__row">
+        <a href="#" class="appbar__logo" aria-label="Metalbank">
+          <img src="assets/logos/logoMetalUnbold.png" alt="metalBank">
+        </a>
+    </div>
+
+  </header>
+
+  <!-- HEADLINE -->
+  <main>
+    <section class="headline">
+      <div class="container headline__wrap">
+        <h1 class="headline__title">MetalBank: Processo de Criação e Requisitos</h1>
+        <div class="headline__meta">
+          <time datetime="2025-10-04">25 de novembro de 2025</time>
+        </div>
+      </div>
+    </section>
+
+    <!-- Imagem grande à esquerda + texto à direita -->
+    <section class="feature-split">
+      <div class="container feature-split__grid">
+        <figure class="feature-split__media">
+          <img src="assets/img/img-apresentacao.png"
+               alt="Visual dos requisitos do MetalBank — imagem destaque"
+               loading="eager">
+        </figure>
+
+        <div class="feature-split__content">
+          <h3 class="feature-split__title">O que é preciso saber</h3>
+          <p>
+           O sistema foca em acesso seguro e operações bancárias básicas. <br>
+● <strong>Acesso e segurança:</strong> O usuário entra com o login e senha. Há um limite de 3
+tentativas incorretas; após isso, o acesso é bloqueado. <br>
+● <strong>Funcionalidade:</strong>  Dentro da conta, o usuário pode realizar saque, consultar
+saldo e fazer depósito. <br>
+● <strong>Restrição:</strong> Será implementado um limite de saque diário.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FUNCIONALIDADES (suas imagens já apontadas) ===== -->
+    <section id="features-ia" class="features">
+      <div class="container">
+        <h2 class="features__section-title">Requisitos Funcionais</h2>
+      </div>
+
+
+      <article class="feature feature--split">
+        <div class="container feature__grid">
+          <figure class="feature__media">
+            <img src="assets/img/features/01-rf.png" alt="Tela de Login" loading="lazy" width="1200" height="800">
+          </figure>
+          <div class="feature__content">
+            <h3 class="feature__title">Tela de Login</h3>
+            <h4 class="feature__subtitle">O sistema deve analisar as credenciais para dar acesso à conta</h4>
+            <ul class="feature__list">
+              <li>O sistema aceita CPF como login.</li>
+              <li>O sistema aceita a senha como login.</li>
+              <li>Se o usuário não possuir uma conta existente, ele pode criar uma conta nova.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="feature feature--split feature--invert">
+        <div class="container feature__grid">
+          <figure class="feature__media">
+            <img src="assets/img/features/02-rf.png" alt="Verificação de Login" loading="lazy" width="1200" height="800">
+          </figure>
+          <div class="feature__content">
+            <h3 class="feature__title">Verificação de Login</h3>
+            <h4 class="feature__subtitle">O sistema deve aceitar CPF do usuário como login</h4>
+            <ul class="feature__list">
+              <li>Verifica se o CPF existe, se não existir, ele retorna "Usuário não encontrado".</li>
+              <li>Verifica se o usuário não está bloqueado, se estiver, é retornado um aviso.</li>
+              <li>Verifica a senha, se a senha não estiver correta, diminui uma tentativa do usuário e retorna um aviso.</li>
+            </ul>
+        </div>
+      </article>
+
+
+      <article class="feature feature--split">
+        <div class="container feature__grid">
+          <figure class="feature__media">
+            <img src="assets/img/features/03-rf.png" alt="Operação de saque" loading="lazy" width="1200" height="800">
+          </figure>
+          <div class="feature__content">
+            <h3 class="feature__title">Operação de Saque</h3>
+            <h4 class="feature__subtitle">O sistema deve permitir que o usuário realize o saque</h4>
+            <ul class="feature__list">
+              <li>O usuário pode definir qual valor será sacado.</li>
+              <li>O usuário pode verificar se quanto ainda está disponível para saque.</li>
+              <li>O usuário pode verificar o saldo disponível.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="feature feature--split feature--invert">
+        <div class="container feature__grid">
+          <figure class="feature__media">
+            <img src="assets/img/features/04-rf.png" alt="Senha para saque" loading="lazy" width="1200" height="800">
+          </figure>
+          <div class="feature__content">
+            <h3 class="feature__title">Senha para Saque</h3>
+            <h4 class="feature__subtitle">O sistema deve solicitar a senha para o saque</h4>
+            <ul class="feature__list">
+              <li>A senha solicitada é a mesma utilizada para logar na conta</li>
+              <li>Se a senha for correta, o saque é confirmado</li>
+              <li>Se a senha for incorreta, diminui uma tentativa do usuário e dá um aviso.</li>
+              <li>Se a senha for inserida incorretamente 3 vezes, o usuário será bloquado.</li>
+            </ul>
+        </div>
+      </article>
+
+
+      <article class="feature feature--split">
+        <div class="container feature__grid">
+          <figure class="feature__media">
+            <img src="assets/img/features/05-rf.png" alt="Saldo Disponível" loading="lazy" width="1200" height="800">
+          </figure>
+          <div class="feature__content">
+            <h3 class="feature__title">Saldo Disponível</h3>
+            <h4 class="feature__subtitle">O sistema deve permitir que o usuário consulte o saldo atual</h4>
+            <ul class="feature__list">
+              <li>O usuário pode verificar o saldo disponível.</li>
+              <li>O usuário pode ocultar e visualizar o saldo.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="feature feature--split feature--invert">
+        <div class="container feature__grid">
+          <figure class="feature__media">
+            <img src="assets/img/features/06-rf.png" alt="Operação de Depósito" loading="lazy" width="1200" height="800">
+          </figure>
+          <div class="feature__content">
+            <h3 class="feature__title">Operação de Depósito</h3>
+            <h4 class="feature__subtitle">O sistema deve permitir que o usuário realize a operação de depósito</h4>
+            <ul class="feature__list">
+              <li>O usuário pode definir o valor que vai ser depositado.</li>
+              <li>O usuário seleciona qual a forma de pagamento para o depósito.</li>
+              <li>O usuário pode verificar quanto ainda está disponível para depósito.</li>
+              <li>O usuário pode verificar o saldo disponível.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="feature feature--split">
+        <div class="container feature__grid">
+          <figure class="feature__media">
+            <img src="assets/img/features/07-rf.png" alt="Suspensão do usuário" loading="lazy" width="800" height="400">
+          </figure>
+          <div class="feature__content">
+            <h3 class="feature__title">Suspensão do usuário</h3>
+            <h4 class="feature__subtitle">Após 3 tentativas incorretas de login o sistema deve suspender o acesso por 5
+minutos.</h4>
+            <ul class="feature__list">
+              <li><strong>Caso o usuário insira a senha incorreta por 3 vezes, o usuário fica impossibilitado de acessar a conta por 5 minutos</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature feature--split feature--invert">
+        <div class="container feature__grid">
+          <figure class="feature__media">
+            <img src="assets/img/features/08-rf.png" alt="Limite de Saque" loading="lazy" width="1200" height="800">
+          </figure>
+          <div class="feature__content">
+            <h3 class="feature__title">Limite de Saque</h3>
+            <h4 class="feature__subtitle">O sistema deve impor um limite de saque diário de 1000 reais.
+</h4>
+            <ul class="feature__list">
+              <li>O usuário possui um limite de R$1.000,00 para saque.</li>
+              <li>Se esse limite for atingido, o sistema não permitirá mais saques no dia.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+       <section id="features-ia" class="features">
+      <div class="container">
+        <h2 class="features__section-title">Requisitos Não Funcionais</h2>
+      </div>
+
+
+      <article class="feature feature--split">
+        <div class="container feature__grid">
+          <figure class="feature__media">
+            <img src="assets/img/features/01-rnf.png" alt="Segurança" loading="lazy" width="1200" height="800">
+          </figure>
+          <div class="feature__content">
+            <h3 class="feature__title">Segurança</h3>
+            <h4 class="feature__subtitle">A senha de login deve ser considerada forte</h4>
+            <ul class="feature__list">
+              <li>A senha deve possuir pelo menos 8 caracteres, 1 letra maiúscula, 1 número e 1 caractere especial.</li>
+              <li>Caso a senha inserida na criacão da conta não cumpra os requisitos, é exibido um aviso.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="feature feature--split feature--invert">
+        <div class="container feature__grid">
+          <figure class="feature__media">
+            <img src="assets/img/features/02-rnf.png" alt="Usabilidade" loading="lazy" width="1200" height="800">
+          </figure>
+          <div class="feature__content">
+            <h3 class="feature__title">Usabilidade</h3>
+            <h4 class="feature__subtitle">A interface do sistema deve ser acessível via WEB</h4>
+            <ul class="feature__list">
+              <li>O sistema WEB foi desenvolvido utilizando React.JS, Java e SpringBoot.</li>
+            </ul>
+        </div>
+      </article>
+
+
+      <article class="feature feature--split">
+        <div class="container feature__grid">
+          <figure class="feature__media">
+            <img src="assets/img/features/03-rnf.png" alt="Segurança/Desempenho" loading="lazy" width="1200" height="800">
+          </figure>
+          <div class="feature__content">
+            <h3 class="feature__title">Segurança/Desempenho</h3>
+            <h4 class="feature__subtitle">A sessão deve expirar automaticamente após 5
+minutos de inatividade.</h4>
+            <ul class="feature__list">
+              <li>Após a sessão expirar ele retorna para a tela de login.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="faq" class="faq">
+      <div class="container">
+        <h2 class="faq__title">Mais Informações</h2>
+
+        <div class="accordion" role="tablist">
+          <button class="acc__tab" aria-expanded="false">
+            Repositório do MetalBank no GitHub
+          </button>
+          <div class="acc__panel">
+            <a href="https://github.com/jggnoatto/SISTEMA-BANCO">https://github.com/jggnoatto/SISTEMA-BANCO</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+    <!-- ===== CTA FINAL ===== -->
+    <section id="cta-final" class="cta">
+      <div class="container cta__box">
+        <div class="cta__text">
+          <h2><strong>Metal</strong>Bank</h2>
+          <p>Seu dinheiro em boas mãos.</p>
+        </div>
+        <a class="btn-primary btn-lg" href="https://github.com/jggnoatto/SISTEMA-BANCO">Ir para o GitHub</a>
+      </div>
+    </section>
+
+    <!-- rodapé mínimo -->
+    <!-- ===== FOOTER OFICIAL ===== -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+
+    <!-- Coluna 1: Marca -->
+    <div class="footer-brand">
+      <a href="#" class="footer-logo" aria-label="MetalBank">
+        <img src="assets/logos/logoMetalUnbold.png" alt="MetalBank">
+      </a>
+
+      <!-- Selo opcional -->
+      <figure class="footer-badge">
+        <img src="assets/img/reclame-aqui-badge.png" alt="Avaliação Reclame Aqui" loading="lazy">
+      </figure>
+    </div>
+
+    <!-- Coluna 2: Canais -->
+    <nav class="footer-nav" aria-label="Canais">
+      <h3 class="footer-heading">Clientes</h3>
+      <ul class="footer-links">
+        <li><a href="#">Guilherme Dietrich</a></li>
+        <li><a href="#">João Paulo Klass Sepulcri</a></li>
+        <li><a href="#">Luiz Carlos Perussato Junior</a></li>
+      </ul>
+    </nav>
+
+    <!-- Coluna 3: Contato -->
+    <section class="footer-contact" aria-label="Equipe">
+      <h3 class="footer-heading">Equipe</h3>
+
+      <div class="footer-block">
+        <h4>Desenvolvedores</h4>
+        <p>Gabriel Alvise Schenorberger</p>
+        <p>João Gabriel Gnoatto Arataque</p>
+      </div>
+
+      <div class="footer-block">
+        <h4>Cliente</h4>
+        <p>Eduardo Pan Mattos</p>
+      </div>
+
+      <div class="footer-block">
+        <h4>Analista</h4>
+        <p>Daniel Cerqueira Leite</p>
+      </div>
+
+      <div class="footer-block">
+        <h4>Stakeholder</h4>
+        <p>Pedro Henrique Honório</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Barra inferior -->
+  <div class="footer-bottom">
+    <div class="container footer-bottom__row">
+      <small>2025 © Metalbank. <a href="#">Termos de Uso</a> • <a href="#">Política de Privacidade</a></small>
+    </div>
+  </div>
+</footer>
+
+
+  </main>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

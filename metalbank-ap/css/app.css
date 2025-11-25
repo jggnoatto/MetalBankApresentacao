@@ -1,0 +1,445 @@
+/* ============ APPBAR (clone visual do print) ============ */
+.appbar__row{
+  height:56px;
+  display:flex; align-items:center; gap:18px;
+}
+
+/* Top azul */
+.appbar__top{ background-color: #FFFF;
+border-bottom: #F8B230 2px solid}
+.appbar__logo img{ height:40px }
+
+/* Menu principal */
+.appbar__nav{
+  display:flex; align-items:center; gap:22px;
+  margin-left:12px;
+}
+.appbar__nav a{
+  color:#dfe4ff; text-transform:uppercase; font-weight:800; font-size:13px;
+  letter-spacing:.3px; padding:8px 4px; border-radius:8px;
+}
+.appbar__nav a:hover{ background: rgba(255,255,255,.08) }
+.caret{
+  display:inline-block; margin-left:6px;
+  width:7px; height:7px;
+  border-right:2px solid currentColor; border-bottom:2px solid currentColor;
+  transform: rotate(45deg); translate: 0 -1px;
+}
+
+/* Lado direito */
+.appbar__actions{
+  margin-left:auto; display:flex; align-items:center; gap:14px;
+}
+.link-light{
+  color:#dfe4ff; font-weight:800; text-transform:uppercase; font-size:13px;
+}
+
+/* Botão de busca */
+.search-btn{
+  width:36px; height:36px; display:grid; place-items:center;
+  background:#0b0f63; border:1px solid rgba(255,255,255,.08);
+  color:#fff; border-radius:10px;
+}
+
+/* Carrinho */
+.cart{ position:relative; color:#fff; display:flex; align-items:center }
+.cart__badge{
+  position:absolute; top:-6px; right:-10px;
+  background:#0b57ff; color:#fff; font-size:11px; font-weight:800;
+  padding:2px 6px; border-radius:999px;
+  box-shadow:0 0 0 2px var(--blue);
+}
+
+/* Faixa clara inferior */
+.appbar__strip{
+  background: var(--strip-bg); color: var(--ink);
+  height:36px; border-top:1px solid rgba(0,0,0,.06);
+}
+.appbar__strip--row{
+  height:36px; display:flex; align-items:center; justify-content:space-between; gap:22px;
+}
+
+.strip-left{ display:flex; align-items:center; gap:22px }
+.strip-link{ font-weight:700; font-size:14px }
+
+.pill-blue{
+  background: var(--cta-blue); color:#fff;
+  font-weight:800; font-size:13px; padding:8px 12px; border-radius:6px;
+}
+
+.strip-right{ display:flex; align-items:center; gap:18px }
+.phone{ display:flex; align-items:center; gap:8px; font-weight:800 }
+.pill-green{
+  background: var(--whats); color:#fff;
+  font-weight:800; font-size:13px; padding:8px 12px; border-radius:6px;
+}
+
+.social{ display:flex; align-items:center; gap:12px; color: var(--blue) }
+.social a{ opacity:.95 }
+
+/* ====== (já existente) AppBar … ====== */
+/* ... seu CSS da AppBar permanece igual ... */
+
+/* ====== HEADLINE ESTILO NIKE ====== */
+.headline{
+  background: var(--headline-bg);
+  color: var(--headline-text);
+  padding: clamp(48px, 12vw, 120px) 0;
+}
+.headline__wrap{
+  max-width: 1100px; /* dá aquela sensação de “texto largo” */
+}
+.badge{
+  display:inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .4px;
+  color: #d6d8e2;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  margin-bottom: 18px;
+}
+.headline__title{
+  margin: 0 0 24px 0;
+  font-weight: 800;
+  line-height: 0.95;
+  /* título gigante responsivo */
+  font-size: clamp(36px, 6.4vw, 96px);
+  letter-spacing: -0.5px;
+}
+.headline__meta{
+  display:flex; align-items:center; gap:22px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.headline__meta time{ white-space:nowrap }
+
+.copylink{
+  display:inline-flex; align-items:center; gap:8px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.06);
+  color: var(--muted);
+  padding: 6px 12px; border-radius: 999px;
+  font-weight: 700; font-size: 12px;
+  cursor: pointer;
+}
+.copylink:hover{
+  border-color: rgba(255,255,255,.28);
+  color:#e7ebff;
+}
+.copylink.copied{
+  color:#b7ffca; border-color:rgba(183,255,202,.6);
+}
+.copylink.copied::after{
+  content: "Copiado!";
+  margin-left: 8px; font-weight:800;
+}
+
+/* Opcional: espaço entre AppBar e Headline em telas pequenas */
+@media (max-width: 640px){
+  .headline__title{ font-size: clamp(34px, 9vw, 64px) }
+  .headline__meta{ gap:12px; flex-wrap:wrap }
+}
+
+/* ======== SPLIT SECTION (Nike-like): imagem grande + texto ======== */
+.feature-split{
+  background: #fff;
+  padding: clamp(32px, 8vw, 72px) 0;
+}
+
+.feature-split__grid{
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); /* 60% | 40% aprox */
+  gap: clamp(24px, 5vw, 56px);
+  align-items: start;
+}
+
+.feature-split__media{
+  margin: 0; /* remove espaçamento padrão do figure */
+}
+.feature-split__media img{
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;                 /* cantos suaves como no exemplo */
+  box-shadow: 0 20px 40px rgba(0,0,0,.08);
+  /* mantém proporção agradável em telas muito largas */
+  max-height: 72vh;
+  object-fit: cover;
+}
+
+.feature-split__content{
+  max-width: 640px;
+}
+.feature-split__title{
+  margin: 0 0 14px;
+  font-size: clamp(18px, 2.3vw, 22px);
+  font-weight: 800;
+  color: #0b0f14;
+}
+.feature-split__content p{
+  margin: 0;
+  color: #1e2430;
+  line-height: 1.7;
+  font-size: clamp(15px, 1.7vw, 18px);
+}
+
+/* Responsivo: empilha conteúdo abaixo de 960px */
+@media (max-width: 960px){
+  .feature-split__grid{
+    grid-template-columns: 1fr;
+  }
+  .feature-split__media img{
+    max-height: none;
+  }
+}
+/* ===== Features (imagem + texto, estilo Nike) ===== */
+.features{
+  background:#fff;
+  padding: clamp(24px, 6vw, 64px) 0;
+}
+.features__section-title{
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 800;
+  margin: 0 0 18px;
+  color:#0b0f14;
+}
+
+/* bloco com imagem à esquerda e texto à direita */
+.feature{ padding: clamp(18px, 5vw, 36px) 0; }
+.feature__grid{
+  display:grid; gap: clamp(20px, 4vw, 56px);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items:start;
+}
+.feature--invert .feature__grid{
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+}
+.feature--invert .feature__media{ order:2 }
+.feature--invert .feature__content{ order:1 }
+
+.feature__media{ margin:0 }
+.feature__media img{
+  width:100%; height:auto; display:block;
+  border-radius: 10px;
+  box-shadow: 0 20px 40px rgba(0,0,0,.08);
+  object-fit: cover;
+}
+
+/* quando não houver imagem */
+.feature--noimg .feature__grid{
+  grid-template-columns: 1fr; max-width: 900px;
+}
+
+.feature__content{ max-width: 660px }
+.feature__title{
+  margin:0 0 6px; font-size: clamp(20px, 3vw, 28px); font-weight: 800; color:#0b0f14;
+}
+.feature__subtitle{
+  margin:0 0 10px; font-size: 14px; font-weight: 800; letter-spacing:.4px; text-transform:uppercase;
+  color:#5a6472;
+}
+.feature__list{
+  margin:0 0 12px 0; padding-left: 1.1em; color:#1e2430; line-height:1.7;
+}
+.feature__list li{ margin-bottom: 6px }
+.feature__benefit{
+  margin: 0; color:#0f172a; font-weight:600;
+}
+
+/* responsivo */
+@media (max-width: 992px){
+  .feature__grid,
+  .feature--invert .feature__grid{
+    grid-template-columns: 1fr;
+  }
+  .feature__content{ max-width: 720px }
+}
+
+/* ===== COMO FUNCIONA (CICLO) ===== */
+.flow{
+  background: var(--surface-2);
+  padding: clamp(28px, 7vw, 72px) 0;
+  border-top: 1px solid rgba(0,0,0,.06);
+  border-bottom: 1px solid rgba(0,0,0,.06);
+}
+.flow__title{
+  margin:0 0 12px; font-size: clamp(22px,3vw,32px); font-weight:800; color:var(--ink-2);
+}
+.flow__steps{
+  display:flex; flex-wrap:wrap; gap:14px 24px;
+  padding:0; margin: 6px 0 12px; list-style:none;
+}
+.flow__steps li{
+  position:relative;
+  padding:10px 14px 10px 42px;
+  background:#fff; border:1px solid rgba(0,0,0,.06); border-radius:12px;
+  font-weight:700; color:var(--ink-2);
+  box-shadow: var(--shadow);
+}
+.flow__steps li span{
+  position:absolute; left:10px; top:50%; transform:translateY(-50%);
+  width:24px; height:24px; border-radius:50%;
+  display:grid; place-items:center; font-size:12px; font-weight:800;
+  color:#fff; background: var(--accent);
+}
+.flow__hint{
+  margin:8px 0 0; color:#3b4555; font-weight:600;
+}
+
+/* ===== BENEFÍCIOS ===== */
+.benefits{
+  background:#fff; padding: clamp(28px, 7vw, 72px) 0;
+}
+.benefits__grid{
+  display:grid; gap:16px; grid-template-columns: repeat(4, minmax(0,1fr));
+}
+.benefit{
+  background: var(--surface-2);
+  border:1px solid rgba(0,0,0,.06);
+  border-radius:14px; padding:22px;
+}
+.benefit__icon{
+  font-size:28px; line-height:1; margin-bottom:8px;
+}
+.benefit h3{ margin:0 0 4px; font-size:18px }
+.benefit p{ margin:0; color:#334052 }
+
+@media (max-width: 960px){
+  .benefits__grid{ grid-template-columns: 1fr 1fr }
+}
+@media (max-width: 520px){
+  .benefits__grid{ grid-template-columns: 1fr }
+}
+
+/* ===== FAQ (Acordeão) ===== */
+.faq{ background:#fff; padding: clamp(28px, 7vw, 72px) 0 }
+.faq__title{ margin:0 0 14px; font-size: clamp(22px,3vw,32px); font-weight:800 }
+.accordion{ max-width: 920px }
+.acc__tab{
+  width:100%; text-align:left; padding:14px 16px; margin-bottom:10px;
+  background: var(--surface-2);
+  border:1px solid rgba(0,0,0,.08); border-radius:12px;
+  font-weight:700; cursor:pointer;
+}
+.acc__tab[aria-expanded="true"]{ background:#fff; border-color: rgba(0,0,0,.12) }
+.acc__panel{
+  display:none; padding: 0 4px 14px 4px; margin-top:-6px; margin-bottom:10px;
+  color:#394150;
+}
+.acc__panel.is-open{ display:block }
+
+/* ===== CTA FINAL ===== */
+.cta{
+  background: linear-gradient(180deg, #f7c66d, #f69e10 100%);
+  color:#fff; padding: clamp(28px, 7vw, 80px) 0;
+}
+.cta__box{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:18px; background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.18); border-radius:16px;
+  padding:18px 22px;
+}
+.cta__text h2{ margin:0 0 6px; font-size: clamp(22px,3vw,36px) }
+.cta__text p{ margin:0; opacity:.9 }
+.btn-lg{ padding:14px 20px; border-radius:12px; font-size:16px }
+@media (max-width: 720px){
+  .cta__box{ flex-direction:column; align-items:flex-start }
+}
+
+/* ===== FOOTER OFICIAL ===== */
+.site-footer{
+  background: linear-gradient(#f69e10);
+  color: #ffffff;
+  padding-top: 32px;
+}
+.site-footer a{ color: #ffffff }
+.site-footer a:hover{ color: #fff }
+
+.footer-grid{
+  display: grid;
+  gap: 32px;
+  grid-template-columns: 1.05fr 1fr 1.6fr; /* Marca | Canais | Contato */
+  align-items: start;
+  padding-bottom: 24px;
+}
+
+/* Marca */
+.footer-logo img{
+  height: 32px;
+  filter: brightness(0) invert(1); /* garante o branco sobre azul */
+}
+.footer-badge{
+  margin: 18px 0 0;
+  width: 170px;
+}
+.footer-badge img{ width: 100%; height: auto; display: block; border-radius: 8px }
+
+/* Títulos e listas */
+.footer-heading{
+  color:#ffffff;
+  font-weight:800;
+  font-size: 20px;
+  margin: 0 0 12px;
+  display: inline-block;
+  padding-bottom: 6px;
+  border-bottom: 2px solid rgba(255,255,255,.2);
+}
+.footer-links{
+  list-style:none; margin:0; padding:0;
+  border-top: 1px dashed rgba(255,255,255,.16);
+}
+.footer-links li{
+  border-bottom: 1px dashed rgba(255,255,255,.12);
+}
+.footer-links a{
+  display:block; padding: 12px 0;
+  font-weight:600;
+  opacity:.95;
+}
+
+/* Contato */
+.footer-contact .footer-block{
+  padding: 14px 0;
+  border-bottom: 1px dashed rgba(255,255,255,.12);
+}
+.footer-contact .footer-block:last-child{ border-bottom: 0 }
+.footer-contact h4{
+  margin:0 0 6px; color:#ffffff; font-size:16px; font-weight:800;
+}
+.footer-contact p{
+  margin:6px 0; line-height:1.6;
+}
+.footer-contact .company strong{ color:#ffffff }
+.footer-contact .note{ opacity:.9; font-size: 14px }
+
+/* Barra inferior */
+.footer-bottom{
+  background: rgba(0,0,0,.22);
+  color:#ffffff;
+  padding: 12px 0;
+  margin-top: 24px;
+}
+.footer-bottom a{ text-decoration: underline; }
+.footer-bottom__row{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+
+/* Social */
+.footer-social{
+  display:flex; align-items:center; gap:14px; color:#cbd5ff;
+}
+.footer-social a{ display:inline-flex; }
+.footer-social a:hover{ color:#fff }
+
+/* Responsivo */
+@media (max-width: 1080px){
+  .footer-grid{ grid-template-columns: 1fr 1fr }
+}
+@media (max-width: 720px){
+  .footer-grid{ grid-template-columns: 1fr }
+  .footer-bottom__row{ flex-direction: column; align-items: flex-start; gap: 8px }
+}
+
